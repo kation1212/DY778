@@ -37,6 +37,8 @@
 #import "DY778FeedGesture.h"
 #import "DY778TabBarLabels.h"
 #import "DY778LowLikesFilter.h"
+#import "DY778Purify.h"
+#import "DY778MediaSave.h"
 #import "DY778QuietUI.h"
 #import "DY778NewGroupMute.h"
 #import "DY778AudioBoost.h"
@@ -99,6 +101,8 @@ typedef NS_ENUM(NSUInteger, DY778ModuleIndex) {
     DY778ModuleHomeInteraction,
     DY778ModuleSeatAudience,
     DY778ModuleAIComment,
+    DY778ModulePurify,
+    DY778ModuleMediaSave,
 };
 static DY778ModuleInstaller const DY778ModuleInstallers[] = {
     DY778InstallCoreHooks,
@@ -149,6 +153,8 @@ static DY778ModuleInstaller const DY778ModuleInstallers[] = {
     DY778InstallHomeInteraction,
     DY778InstallSeatAudience,
     DY778InstallAIComment,
+    DY778InstallPurify,
+    DY778InstallMediaSave,
 };
 static const NSUInteger DY778ModuleInstallerCount = sizeof(DY778ModuleInstallers) / sizeof(DY778ModuleInstallers[0]);
 static NSUInteger DY778ModuleInstallerIndex;
@@ -257,6 +263,10 @@ static BOOL DY778ModuleShouldInstall(DY778ModuleIndex module) {
             return DY778Bool(@"messages.autoMuteNewGroups") || DY778Bool(@"messages.foldKeepNotifications");
         case DY778ModuleLowLikes:
             return DY778Bool(@"feed.lowLikes.enabled");
+        case DY778ModulePurify:
+            return DY778Bool(@"purify.enabled");
+        case DY778ModuleMediaSave:
+            return DY778Bool(@"mediaSave.enabled");
         case DY778ModuleQuietUI:
             return DY778Bool(@"share.hideCreateGroup") || DY778Bool(@"tabLabels.hideBadges");
         case DY778ModuleMessageUI:

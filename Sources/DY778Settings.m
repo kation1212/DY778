@@ -56,6 +56,7 @@
 #import "DY778RedEnvelope.h"
 #import "DY778SuperLucky.h"
 #import "DY778UsageNotice.h"
+#import "DY778Purify.h"
 #import <QuartzCore/QuartzCore.h>
 #import <math.h>
 
@@ -687,6 +688,9 @@ static NSString *DY778CommentPreviewIssue(NSString *sample) {
                 DY778Row(@"直播定时弹幕", @"预选内容、发送间隔与定时任务", @"nav", @"liveTools", @"clock.badge.checkmark"),
                 DY778Row(@"粉丝团自动签到", @"主播多选 · 每日时间 · 免费签到", @"nav", @"fansCheckin", @"calendar.badge.checkmark"),
                 DY778Row(@"直播自动领积分", @"前台静默领取 · 跨日重置 · 完成提示", @"nav", @"livePoints", @"star.circle")]),
+            DY778Section(@"净化与下载", @"推荐流过滤与作品保存，默认关闭", @[
+                DY778Row(@"净化与过滤", @"按类型、作者与关键词过滤首页推荐", @"nav", @"purify", @"line.3.horizontal.decrease.circle.fill"),
+                DY778Row(@"工具与下载", @"两指长按保存视频、图片、封面与音乐", @"nav", @"mediaSave", @"arrow.down.circle.fill")]),
             DY778Section(@"视频与互动", @"", @[
                 DY778Row(@"作品解析", @"分享按钮排序、作品下载与弹窗外观", @"nav", @"shareParser", @"sparkles"),
                 DY778Row(@"视频播放", @"倍速、全屏与广告章节跳过", @"nav", @"playback", @"play.rectangle.fill"),
@@ -1236,6 +1240,40 @@ static NSString *DY778CommentPreviewIssue(NSString *sample) {
                     @[@3, @4, @5, @6, @7, @8, @9, @10, @11, @12, @13, @14, @15])])];
         }
         self.sections = sections;
+    } else if ([self.page isEqualToString:@"purify"]) {
+        self.title=@"净化与过滤";
+        self.sections=@[
+            DY778Section(@"总开关", @"只处理首页推荐中之后加载的作品，不改动已经显示的内容；自己的作品始终保留。若一批作品全部命中，会原样放行，避免出现空白页。", @[
+                DY778Row(@"启用净化与过滤", @"关闭后下方所有规则都不生效", @"switch", @"purify.enabled", @"line.3.horizontal.decrease.circle")]),
+            DY778Section(@"按类型过滤", @"各项独立开关。付费内容与特殊卡片依赖抖音内部字段，不同版本可能识别不到。", @[
+                DY778Row(@"广告", @"官方标记为广告的作品", @"switch", @"purify.ad", @"megaphone"),
+                DY778Row(@"直播", @"推荐流里的直播卡片", @"switch", @"purify.live", @"dot.radiowaves.left.and.right"),
+                DY778Row(@"购物", @"带商品、橱窗或星图推广的作品", @"switch", @"purify.shopping", @"cart"),
+                DY778Row(@"付费内容", @"需要付费观看的作品", @"switch", @"purify.paid", @"yensign.circle"),
+                DY778Row(@"特殊卡片", @"非普通作品的运营卡片", @"switch", @"purify.specialCard", @"rectangle.on.rectangle"),
+                DY778Row(@"图文", @"图集和图文作品", @"switch", @"purify.photo", @"photo.on.rectangle"),
+                DY778Row(@"长视频", @"时长达到所选分钟数的作品", @"switch", @"purify.longVideo", @"film"),
+                DY778Options(@"长视频起点", @"purify.longVideo.minutes", @[@"3 分钟", @"5 分钟", @"10 分钟", @"20 分钟", @"30 分钟"], @[@3, @5, @10, @20, @30])]),
+            DY778Section(@"屏蔽作者", @"填写昵称、抖音号或用户 ID，用逗号、顿号或换行分隔。昵称需要与作品上显示的完全一致。", @[
+                DY778Row(@"屏蔽作者名单", @"这些作者的作品不再出现在推荐里", @"action", @"purify.editAuthors", @"person.crop.circle.badge.xmark")]),
+            DY778Section(@"屏蔽关键词", @"文案中包含任一关键词的作品会被过滤，不区分大小写和全半角。关键词过短会误伤，建议至少两个字。", @[
+                DY778Row(@"屏蔽关键词名单", @"按作品文案匹配", @"action", @"purify.editKeywords", @"text.badge.xmark")]),
+            DY778Section(@"", @"推荐低赞过滤、已看过滤和广告章节跳过仍在「视频播放」页面设置。", @[
+                DY778Row(@"前往视频播放", @"低赞过滤、已看过滤、广告章节", @"nav", @"playback", @"play.rectangle.fill")])];
+    } else if ([self.page isEqualToString:@"mediaSave"]) {
+        self.title=@"工具与下载";
+        self.sections=@[
+            DY778Section(@"入口", @"开启后，在首页推荐的作品上用两根手指长按约半秒，弹出保存菜单。仅对推荐页生效；直播间不支持。首次保存需要允许抖音向相册添加内容。", @[
+                DY778Row(@"启用两指长按菜单", @"推荐页两指长按弹出", @"switch", @"mediaSave.enabled", @"hand.tap")]),
+            DY778Section(@"菜单里显示的项目", @"取消勾选的项目不会出现在菜单里。音乐会交给系统分享面板，可存入「文件」。", @[
+                DY778Row(@"保存视频", @"保存当前视频到相册，不含水印", @"switch", @"mediaSave.video", @"video"),
+                DY778Row(@"保存全部图片", @"图文作品一次保存所有图片", @"switch", @"mediaSave.images", @"photo.stack"),
+                DY778Row(@"保存封面", @"保存作品封面图", @"switch", @"mediaSave.cover", @"photo"),
+                DY778Row(@"保存音乐", @"下载作品背景音乐", @"switch", @"mediaSave.music", @"music.note"),
+                DY778Row(@"复制文案与昵称", @"复制作品文案或作者昵称", @"switch", @"mediaSave.copyText", @"doc.on.doc")]),
+            DY778Section(@"下载选项", @"最高画质会在可用的清晰度里选码率最高的一档，文件更大、下载更慢。", @[
+                DY778Row(@"优先最高画质", @"下载码率最高的视频", @"switch", @"mediaSave.highestQuality", @"sparkles.tv"),
+                DY778Row(@"完成时震动", @"保存或复制成功后轻震一下", @"switch", @"mediaSave.haptic", @"iphone.radiowaves.left.and.right")])];
     } else if ([self.page isEqualToString:@"playbackScale"]) {
         self.title=@"播放界面比例";
         self.sections=@[DY778Section(@"大小调整", @"100% 为原始大小，调整后即时生效。", @[
@@ -1621,7 +1659,7 @@ static NSString *DY778CommentPreviewIssue(NSString *sample) {
 - (void)applyFeatureSearch {
     if (!self.featureIndex) {
         NSMutableArray *index=[NSMutableArray new]; NSMutableSet *seen=[NSMutableSet new];
-        for (NSString *page in @[@"recall",@"edit",@"time",@"fans",@"shareParser",@"experimental",@"liveInfo",@"seatAudience",@"liveAnalysis",@"livePK",@"liveIdentity",@"liveEntries",@"liveTools",@"lamp",@"redEnvelope",@"superLucky",@"comments",@"aiComment",@"recording",@"profilePrivacy",@"accountSwitch",@"confirm",@"lucky",@"liveLike",@"playback",@"playbackScale",@"tabLabels",@"newGroupMute",@"commentVisibility",@"autoPlay",@"cache",@"appearance",@"quickSettings.preferences",@"toast.preferences",@"liveAnalysisDisplay",@"livePoints"]) {
+        for (NSString *page in @[@"recall",@"edit",@"time",@"fans",@"shareParser",@"experimental",@"liveInfo",@"seatAudience",@"liveAnalysis",@"livePK",@"liveIdentity",@"liveEntries",@"liveTools",@"lamp",@"redEnvelope",@"superLucky",@"comments",@"aiComment",@"recording",@"profilePrivacy",@"accountSwitch",@"confirm",@"lucky",@"liveLike",@"playback",@"playbackScale",@"purify",@"mediaSave",@"tabLabels",@"newGroupMute",@"commentVisibility",@"autoPlay",@"cache",@"appearance",@"quickSettings.preferences",@"toast.preferences",@"liveAnalysisDisplay",@"livePoints"]) {
             DY778SettingsViewController *source=[[DY778SettingsViewController alloc] initWithPage:page]; source.indexing=YES; [source buildSections];
             for (NSDictionary *section in source.sections) for (NSDictionary *row in section[@"rows"]) {
                 if ([@[@"info",@"warning",@"link"] containsObject:row[@"kind"]] || ([row[@"kind"] isEqual:@"nav"] && ![@[@"liveEntries.appearance",@"aiComment.models",@"aiComment.toolbar"] containsObject:row[@"key"]]) || [seen containsObject:row[@"key"]]) continue;
@@ -1958,6 +1996,8 @@ static NSString *DY778CommentPreviewIssue(NSString *sample) {
     if ([key isEqualToString:@"recall.badgeText"]) cell.detailTextLabel.text = DY778RecallMarkerText();
     if ([key isEqualToString:@"edit.badgeText"]) cell.detailTextLabel.text = DY778EditMarkerText();
     if ([key isEqualToString:@"customPlaybackRate"]) cell.detailTextLabel.text = [NSString stringWithFormat:@"当前 %g× · 点击输入", DY778Number(@"playback.longPressRate")];
+    if ([key isEqualToString:@"purify.editAuthors"]) cell.detailTextLabel.text = [NSString stringWithFormat:@"已屏蔽 %lu 位 · 点击编辑", (unsigned long)DY778PurifyList(@"purify.authors").count];
+    if ([key isEqualToString:@"purify.editKeywords"]) cell.detailTextLabel.text = [NSString stringWithFormat:@"已屏蔽 %lu 个词 · 点击编辑", (unsigned long)DY778PurifyList(@"purify.keywords").count];
     if ([key isEqualToString:@"customDefaultPlaybackRate"]) cell.detailTextLabel.text = [NSString stringWithFormat:@"当前 %g× · 点击输入", DY778Number(@"playback.defaultRate")];
     if ([key isEqualToString:@"customCacheHours"]) cell.detailTextLabel.text = DY778Number(@"cache.maxAgeHours") > 0 ? [NSString stringWithFormat:@"当前 %.0f 小时 · 点击修改", DY778Number(@"cache.maxAgeHours")] : @"从不按时间清理 · 点击输入";
     if ([key isEqualToString:@"archive"]) cell.detailTextLabel.text = [NSString stringWithFormat:@"%lu 条已撤回记录 · 点击查看", (unsigned long)DY778RecallCount()];
@@ -2298,6 +2338,24 @@ static NSString *DY778CommentPreviewIssue(NSString *sample) {
     [alert addAction:[UIAlertAction actionWithTitle:@"保存" style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action) { DY778Set(key, weakAlert.textFields.firstObject.text); }]];
     [self presentViewController:alert animated:YES completion:nil];
 }
+- (void)editPurifyList:(NSString *)key {
+    BOOL authors=[key isEqualToString:@"purify.authors"];
+    UIAlertController *alert=[UIAlertController alertControllerWithTitle:authors ? @"屏蔽作者" : @"屏蔽关键词"
+        message:authors ? @"填写昵称、抖音号或用户 ID，用逗号、顿号或换行分隔。" : @"填写关键词，用逗号、顿号或换行分隔。留空并保存会清空名单。" preferredStyle:UIAlertControllerStyleAlert];
+    alert.overrideUserInterfaceStyle=DY778InterfaceStyle(); alert.view.tintColor=DY778Accent();
+    [alert addTextFieldWithConfigurationHandler:^(UITextField *field) {
+        field.text=[DY778PurifyList(key) componentsJoinedByString:@"，"]; field.clearButtonMode=UITextFieldViewModeWhileEditing;
+        field.placeholder=authors ? @"例如：某某某，某某号" : @"例如：广告，抽奖"; field.accessibilityLabel=authors ? @"屏蔽作者名单" : @"屏蔽关键词名单";
+    }];
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+    __weak UIAlertController *weakAlert=alert;
+    [alert addAction:[UIAlertAction actionWithTitle:@"保存" style:UIAlertActionStyleDefault handler:^(__unused UIAlertAction *action) {
+        NSArray *list=DY778PurifyParseList(weakAlert.textFields.firstObject.text ?: @"");
+        DY778PurifySetList(key,list);
+        DY778SuccessToast(list.count ? [NSString stringWithFormat:@"已保存 %lu 项",(unsigned long)list.count] : @"已清空名单");
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
 - (void)editPlaybackRate:(NSString *)key {
     self.rateKey = key;
     BOOL normal = [key isEqualToString:@"playback.defaultRate"];
@@ -2611,6 +2669,8 @@ static NSString *DY778CommentPreviewIssue(NSString *sample) {
     if ([@[@"recall.badgeText", @"edit.badgeText"] containsObject:key]) { [self editMarker:key]; return; }
     if ([key isEqualToString:@"customPlaybackRate"]) { [self editPlaybackRate:@"playback.longPressRate"]; return; }
     if ([key isEqualToString:@"customDefaultPlaybackRate"]) { [self editPlaybackRate:@"playback.defaultRate"]; return; }
+    if ([key isEqualToString:@"purify.editAuthors"]) { [self editPurifyList:@"purify.authors"]; return; }
+    if ([key isEqualToString:@"purify.editKeywords"]) { [self editPurifyList:@"purify.keywords"]; return; }
     if ([key isEqualToString:@"customCacheHours"]) { [self editNumber:DY778Row(@"自定义小时数", @"", @"number", @"cache.maxAgeHours", @"clock")]; return; }
     if ([key isEqualToString:@"cleanHostCache"]) { [self cleanHostCache]; return; }
     if ([key isEqualToString:@"luckyHistory"]) { DY778PresentLuckyHistory(self); return; }

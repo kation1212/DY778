@@ -34,6 +34,7 @@ NSArray<NSDictionary *> *DY778ToastCategories(void) {
             @{ @"id": @"cache", @"key": @"toast.cache", @"title": @"缓存清理", @"detail": @"自动及手动清理进度、停止和结果。", @"channels": @[@"cache", @"cache.manual"] },
             @{ @"id": @"shareParse", @"key": @"toast.shareParse", @"title": @"作品解析", @"detail": @"作品解析及结果反馈。", @"channels": @[@"share.parse"] },
             @{ @"id": @"shareDownload", @"key": @"toast.shareDownload", @"title": @"作品与音乐下载", @"detail": @"所有下载任务（含动态 token channel）的进度与结果。", @"channels": @[@"share.download.*"] },
+            @{ @"id": @"mediaSave", @"key": @"toast.mediaSave", @"title": @"工具与下载", @"detail": @"两指长按菜单中的保存、复制进度与结果。", @"channels": @[@"media-save"] },
             @{ @"id": @"shareAvatar", @"key": @"toast.shareAvatar", @"title": @"作者头像保存", @"detail": @"头像准备、保存、占用及结果提示。", @"channels": @[@"share.avatar", @"share.avatar.busy"] },
         ];
     }
